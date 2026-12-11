@@ -10,35 +10,30 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
     "@animated-burgers/burger-rotate": "^1.1.2",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@mui/material": "^7.1.0",
     "@popperjs/core": "^2.11.8",
-
     "axios": "^1.9.0",
     "bootstrap": "^5.3.6",
     "file-type": "^21.0.0",
     "formik": "^2.4.6",
     "lucide-react": "^0.510.0",
-
+    "react": "^19.1.0",
     "react-bootstrap": "^2.10.10",
-
+    "react-dom": "^19.1.0",
     "react-error-boundary": "^6.0.0",
     "react-icons": "^5.5.0",
     "react-lazy-load-image-component": "^1.6.3",
     "react-router-dom": "^7.6.0",
-    "tsparticles": "^2.9.3",
     "react-slick": "^0.30.3",
     "react-toastify": "^11.0.5",
     "react-tsparticles": "^2.9.3",
     "slick-carousel": "^1.8.1",
-    "swiper": "^11.2.6",
-
+    "swiper": "^14.5.0",
+    "tsparticles": "^2.9.3",
     "uuid": "^11.1.0",
-
     "yup": "^1.6.1"
   },
   "devDependencies": {
