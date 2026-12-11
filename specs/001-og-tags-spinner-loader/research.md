@@ -110,7 +110,7 @@ The static content inside the markers is a valid fallback for the Vite dev serve
 **Verified (see R5)**: Anything in Vite's static dir (`public/public/`) is returned as HTML by the server as committed, so a crawler fetching `og:image` from there would get a page, not a picture.
 
 **Decision**:
-- Create one `1200×630` PNG: the existing logo centred on a white canvas with a thin brand-accent (`#FB6162`) band along the bottom edge. (Planning first assumed a dark `#191919` background; implementation found the logo is black text on white, which would be illegible on dark, so the canvas is white.) Store it at **`assets/og-share.png`** (repo root, beside the existing `palmx.png` / `palmx-logo.jpeg`), which is owned by the server side and is deployed with the repo.
+- Create one `1200×630` PNG: the existing logo centred on a white canvas with a thin brand-accent (`#ffa407`) band along the bottom edge. (Planning first assumed a dark `#191919` background; implementation found the logo is black text on white, which would be illegible on dark, so the canvas is white.) Store it at **`assets/og-share.png`** (repo root, beside the existing `palmx.png` / `palmx-logo.jpeg`), which is owned by the server side and is deployed with the repo.
 - Serve it from an **explicit route**, `GET /og-share.png` (`res.sendFile` with a 1-day `maxAge`), registered before the catch-all. The image URL therefore works regardless of how the client build is deployed.
 - Declare `og:image:width/height/type/alt` explicitly and use `twitter:card = summary_large_image`.
 
@@ -123,7 +123,7 @@ The static content inside the markers is a valid fallback for the Vite dev serve
 
 **Source (Chrome modern web guidance, spinner)**: Use a native `<progress>` with no `value` (implicitly indeterminate) and `aria-label="Loading"`; hide the native bar pseudo-elements on `:indeterminate`; draw the arc with `conic-gradient()`; hollow it into a ring with `background-clip: border-area`; rotate with the `rotate` property; grow/shrink the arc by animating two `@property`-registered angle variables (`--arc-start`, `--arc-end`); `prefers-reduced-motion: reduce` slows rotation to 6s and removes the dash animation; `forced-colors: active` switches to `CanvasText`/`Canvas` because gradient backgrounds are removed in forced-colors mode. Fallbacks: no `@property` → plain rotation; no `border-area` → `mask-image: radial-gradient(...)` ring.
 
-**Decision**: Implement exactly that pattern as a reusable `Spinner` component (JSX + one CSS file), exposing its look through CSS custom properties (`--size`, `--thickness`, `--spinner-color`, `--track-color`, `--spinner-duration`, `--spinner-timing`) so it can be reused (FR-016). Brand it with the site palette: arc = `--primary-contrast-color` (`#FB6162`), track = a light neutral.
+**Decision**: Implement exactly that pattern as a reusable `Spinner` component (JSX + one CSS file), exposing its look through CSS custom properties (`--size`, `--thickness`, `--spinner-color`, `--track-color`, `--spinner-duration`, `--spinner-timing`) so it can be reused (FR-016). Brand it with the site palette: arc = `--primary-contrast-color` (`#ffa407`), track = a light neutral.
 
 **Additions beyond the guide** (the guide gives no delay guidance; **Source**):
 - **Delayed reveal (CSS-only, ~200 ms)** on the full-screen wrapper so fast loads never flash a spinner (spec Edge Case "Fast loads", SC-007). Pure CSS keeps it free of timers/state.

@@ -1,6 +1,6 @@
 :root {
   --primary-color: #191919;
-  --primary-contrast-color: #FB6162;
+  --primary-contrast-color: #ffa407;
   --primary-contrast-color-1: #FFD166;
   --logo-secondary-collor: #5B2330;
   --secondary-contracts-color: #06D6A0;
@@ -13,7 +13,7 @@
 
 body {
   margin: 0;
-  font-family: 'FigtreeVF', sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

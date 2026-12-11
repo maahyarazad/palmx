@@ -58,7 +58,7 @@ progress.loading-spinner:indeterminate {
   --_to: calc(90deg + var(--arc-end, 158deg));
   --_size: var(--size, 40px);
   --_thickness: var(--thickness, 4px);
-  --_color: var(--spinner-color, var(--primary-contrast-color, #fb6162));
+  --_color: var(--spinner-color, var(--primary-contrast-color, #ffa407));
   --_track: var(--track-color, #e2e5e7);
   --_used-spinner-duration: var(--spinner-duration, 1.5s);
 

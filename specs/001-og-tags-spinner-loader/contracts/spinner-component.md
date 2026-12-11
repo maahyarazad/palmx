@@ -39,7 +39,7 @@ Used by `App.jsx` in place of `<div>Loading blueprint...</div>` (FR-010, FR-012)
 |---|---|---|
 | `--size` | `40px` | Width and height |
 | `--thickness` | `2px` | Ring thickness (guide default; the site may choose a larger value, e.g. `4px`, for visibility) |
-| `--spinner-color` | `var(--primary-contrast-color, #FB6162)` | Arc colour (brand accent) |
+| `--spinner-color` | `var(--primary-contrast-color, #ffa407)` | Arc colour (brand accent) |
 | `--track-color` | `#e2e5e7` | Background ring |
 | `--spinner-duration` | `1.5s` | One rotation |
 | `--spinner-timing` | `linear` | Rotation easing |

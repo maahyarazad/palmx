@@ -1,0 +1,29 @@
+/* Fixed scene behind the page: sky gradient + two canvases (see ParticleJsContainer.jsx) */
+.dune-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(110% 85% at 100% 0%, rgba(150, 152, 176, 0.62) 0%, rgba(112, 116, 142, 0.28) 30%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(180deg, #171b2c 0%, #1d2134 28%, #252a40 42%, #262b41 100%);
+}
+
+.dune-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dune-surface {
+  filter: blur(1.5px);
+  transform: scale(1.01);
+}
+
+.dune-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(6, 8, 18, 0.55) 100%);
+}
