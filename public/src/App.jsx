@@ -12,6 +12,8 @@ import Footer from './Components/Footer/Footer';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import ParticleJsContainer from './Components/ParticleJsContainer/ParticleJsContainer';
+import PageMeta from './seo/PageMeta';
+import { FullPageSpinner } from './Components/Spinner/Spinner';
 import './App.css';
 const App = () => {
     const [siteData, setSiteData] = useState(null);
@@ -50,22 +52,18 @@ const App = () => {
     }, [sessionId]);
 
 
-    useEffect(() => {
-        document.title = "PalmX Software";
-    }, []);
-
-
     const handleLanguageChange = (value) => {
        setLanguage(value);
     }
 
     if (!siteData) {
-        return <div>Loading blueprint...</div>;
+        return <FullPageSpinner />;
     }
 
 
     return (
         <BrowserRouter>
+            <PageMeta />
 
             <ToastContainer
                 position="top-center"

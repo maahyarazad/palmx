@@ -1,0 +1,38 @@
+name: Deploy PalmX Server
+
+# Copies the Express server to <DEPLOY_DIR> on the host and restarts it with pm2.
+# Repo secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_PASSWORD
+# Repo variable: DEPLOY_DIR (app folder relative to the SSH user's home, e.g. "palmx")
+# Host files (.env, uploads, request-data.json, ...) are never touched.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Upload and restart
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+        run: |
+          [ -n "$DEPLOY_DIR" ] || { echo "::error::Set the DEPLOY_DIR repo variable"; exit 1; }
+          sudo apt-get install -y sshpass
+          SSH="ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no"
+          HOST="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          DEST="$HOST:~/$DEPLOY_DIR"
+          sshpass -e $SSH "$HOST" "mkdir -p ~/$DEPLOY_DIR"
+          sshpass -e rsync -azR -e "$SSH" package.json server.js site-data.json site-data-de.json public/src/seo/pages.json "$DEST/"
+          sshpass -e rsync -az --delete --exclude='qr-files/' -e "$SSH" services/ "$DEST/services/"
+          sshpass -e rsync -az --delete -e "$SSH" assets/ "$DEST/assets/"
+          sshpass -e rsync -az --delete -e "$SSH" node_modules/ "$DEST/node_modules/"
+          sshpass -e $SSH "$HOST" 'export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh" 2>/dev/null; pm2 restart PalmX'

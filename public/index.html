@@ -5,14 +5,20 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Palm-X</title>
-
-    <!-- SEO -->
-    <meta name="robots" content="noindex, nofollow" />
+    <!-- Page title, description and link-preview (Open Graph / Twitter) tags.
+         The server replaces everything between the markers per route (services/seo.js);
+         the content below is the fallback used by the Vite dev server and must equal
+         the "default" profile in src/seo/pages.json. -->
+    <!-- seo:start -->
+    <title>PalmX Software</title>
     <meta
       name="description"
       content="We develop services, tools, and systems to provide patients and staff with up-to-date software."
     />
+    <!-- seo:end -->
+
+    <!-- SEO -->
+    <meta name="robots" content="noindex, nofollow" />
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

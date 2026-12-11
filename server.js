@@ -14,11 +14,25 @@ const isTextFile = require('istextorbinary').isText;
 
 
 const { sendRequestConfirmationEmail, sendAdminNotificationEmail } = require('./services/emailService');
+const { createPageHandler } = require('./services/seo');
+const pages = require('./public/src/seo/pages.json');
 
 const root_path = __dirname;
 
+// Serves the main HTML file for "/" and every client-side route, with the
+// route-specific <title>, description and Open Graph / Twitter tags injected.
+const pageHandler = createPageHandler({
+  indexHtmlPath: path.join(root_path, "public", "index.html"),
+  pages,
+});
 
-app.use(express.static(path.join(root_path, "public")));
+// "/index.html" is a real file that express.static would send untouched (without
+// preview tags), so route it through the page handler first.
+app.get("/index.html", pageHandler);
+
+// index: false so "GET /" is not answered straight from public/index.html and
+// reaches the page handler below, which adds the per-route preview tags.
+app.use(express.static(path.join(root_path, "public"), { index: false }));
 
 
 
@@ -170,14 +184,14 @@ app.post('/api/contact-us', upload.single('attachment'), async (req, res) => {
 
 
 
-// Route to serve your main HTML file
-app.get("/", (req, res) => {
-  res.sendFile(path.join(root_path, "public","index.html"));
+// Share image referenced by og:image / twitter:image. Served from its own route
+// (not from the client build) so crawlers always get the PNG, whichever way the
+// client build is deployed.
+app.get("/og-share.png", (_req, res) => {
+  res.sendFile(path.join(root_path, "assets", "og-share.png"), { maxAge: "1d" });
 });
 
-app.get("*", (req, res) => {
-  res.sendFile(path.join(root_path, "public","index.html"));
-});
+app.get("*", pageHandler);
 
 
 app.use((req, res, next) => {
