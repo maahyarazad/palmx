@@ -28,7 +28,7 @@ const HomeSlider = forwardRef(({ id, title, text, siteData ,image, className }, 
             /> */}
             <div className="slider-content">
                 <h1 className="slider-title">{title}</h1>
-                <h2 className="slider-text">{text}</h2>
+                <h2 className="slider-text highlighted-word">{text}</h2>
                 <div className="d-flex justify-content-end button-wrapper">
                     <button className="btn btn-lg btn-primary-contrast"
                         onClick={GetStarted}
