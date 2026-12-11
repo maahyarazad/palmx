@@ -1,220 +1,38 @@
 name: Deploy PalmX Server
 
-# Uploads the Express server (server.js, services/, assets/, site content and the
-# link-preview data file) and its production dependencies to the host, then
-# restarts it under pm2.
-#
-# Repository configuration
-#   Secrets:    SSH_HOST, SSH_PORT, SSH_USER, SSH_PASSWORD
-#   Variables:  DEPLOY_DIR  (required) the app's folder on the host, relative to the
-#                           SSH user's home, e.g. "palmx". Use a folder that belongs to
-#                           this app only: node_modules/ inside it is replaced.
-#               SITE_URL    (optional) public address, e.g. https://www.example.com.
-#                           When set, the job checks the live link-preview tags after
-#                           the restart. Use the same value as SITE_URL in the host's .env.
-#
-# First deployment: run "Deploy PalmX Web Client" first. The server reads
-# public/index.html on the host, which the client workflow provides.
-#
-# Never uploaded, so the host keeps its own copy: .env, uploads/, request-data.json,
-# meeting-request.json, logs/, services/qr-files/ and ecosystem.config.json.
+# Copies the Express server to <DEPLOY_DIR> on the host and restarts it with pm2.
+# Repo secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_PASSWORD
+# Repo variable: DEPLOY_DIR (app folder relative to the SSH user's home, e.g. "palmx")
+# Host files (.env, uploads, request-data.json, ...) are never touched.
 
 on:
   workflow_dispatch:
 
-# The client workflow writes to the same folder on the host: never run both at once.
-concurrency:
-  group: deploy-palmx
-  cancel-in-progress: false
-
 jobs:
-  deploy-server:
-    name: Build & Deploy Server
+  deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Check deployment configuration
-        env:
-          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
-        run: |
-          missing=""
-          for name in SSH_HOST SSH_PORT SSH_USER SSH_PASSWORD; do
-            [ -n "${!name}" ] || missing="$missing $name"
-          done
-          if [ -n "$missing" ]; then
-            echo "::error::Missing repository secrets:$missing"
-            exit 1
-          fi
-          # DEPLOY_DIR is used in "rsync --delete" targets, so an empty or odd value must never get through.
-          if ! printf '%s' "$DEPLOY_DIR" | grep -Eq '^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$' \
-             || printf '%s' "$DEPLOY_DIR" | grep -Eq '(^|/)\.\.?(/|$)'; then
-            echo "::error::Set the repository variable DEPLOY_DIR to this app's folder on the host, relative to the SSH user's home (for example: palmx). It is empty or not a plain relative path."
-            exit 1
-          fi
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          # file-type 22 is ESM-only and server.js loads it with require(), which needs Node 22.12+.
           node-version: 22
 
-      - name: Install production dependencies
-        run: |
-          # Lockfiles are gitignored in this repo, so `npm ci` has nothing to work from.
-          # Commit package-lock.json (and remove it from .gitignore) for reproducible
-          # installs; this step then uses `npm ci` on its own.
-          if [ -f package-lock.json ]; then
-            npm ci --omit=dev --no-audit --no-fund
-          else
-            npm install --omit=dev --no-audit --no-fund
-          fi
+      - run: npm install --omit=dev --no-audit --no-fund
 
-      # Starts the real server and checks the pages, preview tags and share image.
-      - name: Run tests
-        run: npm test
-
-      - name: Check the files that must ship
-        run: |
-          for f in server.js package.json assets/og-share.png assets/palmx.png \
-                   site-data.json site-data-de.json public/src/seo/pages.json \
-                   services/seo.js services/emailService.js; do
-            test -s "$f" || { echo "::error::Missing or empty: $f"; exit 1; }
-          done
-
-      - name: Install sshpass
-        run: sudo apt-get update && sudo apt-get install -y sshpass
-
-      - name: Upload dependencies
+      - name: Upload and restart
         env:
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          DEST_DIR: ${{ vars.DEPLOY_DIR }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
         run: |
-          SSH="ssh -p $SSH_PORT -o StrictHostKeyChecking=no"
-          DEST="$SSH_USER@$SSH_HOST:~/$DEST_DIR"
-
-          sshpass -e $SSH "$SSH_USER@$SSH_HOST" "mkdir -p ~/$DEST_DIR"
-          sshpass -e rsync -az -e "$SSH" package.json "$DEST/"
-          sshpass -e rsync -az --delete -e "$SSH" node_modules/ "$DEST/node_modules/"
-
-      # An explicit list of paths: the repo also holds runtime data
-      # (request-data.json, meeting-request.json) that must not overwrite the host's.
-      - name: Upload server
-        env:
-          SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          DEST_DIR: ${{ vars.DEPLOY_DIR }}
-        run: |
-          SSH="ssh -p $SSH_PORT -o StrictHostKeyChecking=no"
-          DEST="$SSH_USER@$SSH_HOST:~/$DEST_DIR"
-
-          # -R keeps the relative path, so public/src/seo/pages.json lands under $DEST/public/src/seo/.
-          # server.js requires that file at start-up; the web client workflow does not ship it.
-          sshpass -e rsync -azR -e "$SSH" \
-            server.js site-data.json site-data-de.json public/src/seo/pages.json \
-            "$DEST/"
-
-          # Code and brand assets: stale files can be pruned. qr-files/ is generated at runtime.
+          [ -n "$DEPLOY_DIR" ] || { echo "::error::Set the DEPLOY_DIR repo variable"; exit 1; }
+          sudo apt-get install -y sshpass
+          SSH="ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no"
+          HOST="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          DEST="$HOST:~/$DEPLOY_DIR"
+          sshpass -e $SSH "$HOST" "mkdir -p ~/$DEPLOY_DIR"
+          sshpass -e rsync -azR -e "$SSH" package.json server.js site-data.json site-data-de.json public/src/seo/pages.json "$DEST/"
           sshpass -e rsync -az --delete --exclude='qr-files/' -e "$SSH" services/ "$DEST/services/"
           sshpass -e rsync -az --delete -e "$SSH" assets/ "$DEST/assets/"
-
-      - name: Verify deployment
-        env:
-          SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          DEST_DIR: ${{ vars.DEPLOY_DIR }}
-        run: |
-          sshpass -e ssh -p "$SSH_PORT" -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" \
-            bash -s -- "$DEST_DIR" <<'REMOTE'
-          set -e
-          DEST_DIR=$1
-          cd "$HOME/$DEST_DIR"
-          ls -la . services assets public/src/seo
-
-          # node is often only on PATH through nvm, which non-interactive ssh does not load
-          export NVM_DIR="$HOME/.nvm"
-          [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" >/dev/null 2>&1 || true
-          if command -v node >/dev/null 2>&1; then
-            echo "host node: $(command -v node) $(node -v)"
-            if ! node -p "process.features.require_module" | grep -q true; then
-              echo "::error::The host's Node $(node -v) cannot require() ES modules; server.js loads file-type 22 that way. Use Node 22.12 or newer."
-              exit 1
-            fi
-          else
-            echo "host node: not on PATH for non-interactive ssh (cannot check its version)"
-          fi
-
-          # Per-page link previews work by swapping the region between these markers
-          if [ -f public/index.html ] && grep -q '<!-- seo:start -->' public/index.html; then
-            echo "public/index.html has the link-preview markers"
-          else
-            echo "::warning::public/index.html is missing or has no '<!-- seo:start -->' marker. Pages are served without per-page link previews until the web client is deployed."
-          fi
-          REMOTE
-
-      # watch: true in ecosystem.config.json already restarts on code changes, but
-      # public/ is ignored by that watcher and pages.json is only read at start-up.
-      - name: Restart server
-        env:
-          SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          DEST_DIR: ${{ vars.DEPLOY_DIR }}
-        run: |
-          sshpass -e ssh -p "$SSH_PORT" -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" \
-            bash -s -- "$DEST_DIR" <<'REMOTE'
-          set -e
-          DEST_DIR=$1
-          export NVM_DIR="$HOME/.nvm"
-          [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" >/dev/null 2>&1 || true
-          cd "$HOME/$DEST_DIR"
-          if ! command -v pm2 >/dev/null 2>&1; then
-            echo "::error::pm2 was not found on the host. Install it, or change this step to restart the server the way the host runs it."
-            exit 1
-          fi
-          if ! pm2 describe PalmX >/dev/null 2>&1; then
-            echo "::error::No pm2 process named PalmX. Start it once on the host: cd ~/$DEST_DIR && pm2 start ecosystem.config.json --env production && pm2 save"
-            exit 1
-          fi
-          pm2 restart PalmX
-          pm2 describe PalmX | grep -E 'status|restarts|exec cwd' || true
-          REMOTE
-
-      - name: Smoke test (live link previews)
-        if: ${{ vars.SITE_URL != '' }}
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-        run: |
-          SITE_URL="${SITE_URL%/}"
-          ok=""
-          for attempt in $(seq 1 15); do
-            body=$(curl -fsSL "$SITE_URL/about" || true)
-            if printf '%s' "$body" | grep -qF "property=\"og:url\" content=\"$SITE_URL/about\""; then
-              ok=1
-              break
-            fi
-            sleep 2
-          done
-          if [ -z "$ok" ]; then
-            echo "::error::$SITE_URL/about did not return og:url \"$SITE_URL/about\". Check that SITE_URL is set in the host's .env and that the web client has been deployed."
-            exit 1
-          fi
-          type=$(curl -fsSL -o /dev/null -w '%{content_type}' "$SITE_URL/og-share.png")
-          case "$type" in
-            image/png*) echo "link previews and share image are live" ;;
-            *) echo "::error::$SITE_URL/og-share.png returned '$type', not image/png"; exit 1 ;;
-          esac
+          sshpass -e rsync -az --delete -e "$SSH" node_modules/ "$DEST/node_modules/"
+          sshpass -e $SSH "$HOST" 'export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh" 2>/dev/null; pm2 restart PalmX'

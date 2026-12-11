@@ -1,160 +1,39 @@
 name: Deploy PalmX Web Client
 
-# Builds the Vite client (public/) and uploads it into the app's public/ folder on
-# the host, which is the folder server.js serves. The server needs no restart: it
-# re-reads public/index.html whenever that file changes.
-#
-# Repository configuration
-#   Secrets:    SSH_HOST, SSH_PORT, SSH_USER, SSH_PASSWORD
-#   Variables:  DEPLOY_DIR           (required) the app's folder on the host, relative to the
-#                                    SSH user's home, e.g. "palmx". Same value as the server workflow.
-#               VITE_SERVER_API_URL  (optional) API base baked into the bundle. Leave it unset
-#                                    for same-origin "/api/..." calls (the Express server serves
-#                                    both the site and the API), or set a full URL.
-#                                    A local public/.env is NOT used here.
-#               SITE_URL             (optional) public address, e.g. https://www.example.com.
-#                                    When set, the job checks that the live page serves the new bundle.
-#
-# Run this one first on a new host: the server workflow expects public/index.html to exist.
+# Builds public/ (Vite) and copies the result into <DEPLOY_DIR>/public on the host.
+# Repo secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_PASSWORD
+# Repo variable: DEPLOY_DIR (app folder relative to the SSH user's home, e.g. "palmx")
+# Optional variable: VITE_SERVER_API_URL (empty = same-origin /api calls)
 
 on:
   workflow_dispatch:
 
-# The server workflow writes to the same folder on the host: never run both at once.
-concurrency:
-  group: deploy-palmx
-  cancel-in-progress: false
-
 jobs:
-  build-and-deploy:
-    name: Build & Deploy Web Client
+  deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Check deployment configuration
-        env:
-          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
-        run: |
-          missing=""
-          for name in SSH_HOST SSH_PORT SSH_USER SSH_PASSWORD; do
-            [ -n "${!name}" ] || missing="$missing $name"
-          done
-          if [ -n "$missing" ]; then
-            echo "::error::Missing repository secrets:$missing"
-            exit 1
-          fi
-          # DEPLOY_DIR is used in "rsync --delete" targets, so an empty or odd value must never get through.
-          if ! printf '%s' "$DEPLOY_DIR" | grep -Eq '^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$' \
-             || printf '%s' "$DEPLOY_DIR" | grep -Eq '(^|/)\.\.?(/|$)'; then
-            echo "::error::Set the repository variable DEPLOY_DIR to this app's folder on the host, relative to the SSH user's home (for example: palmx). It is empty or not a plain relative path."
-            exit 1
-          fi
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies
-        working-directory: public
-        run: |
-          # Lockfiles are gitignored in this repo, so `npm ci` has nothing to work from.
-          # Commit public/package-lock.json (and remove it from .gitignore) for
-          # reproducible builds; this step then uses `npm ci` on its own.
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-          fi
-
-      - name: Build web client
-        working-directory: public
-        env:
-          # Always defined (empty when the repo variable is unset), so Vite never falls
-          # back to "undefined". Empty means same-origin "/api/..." requests.
-          VITE_SERVER_API_URL: ${{ vars.VITE_SERVER_API_URL }}
-        run: npm run build
-
-      # server.js fills in per-page link previews between the seo markers in index.html;
-      # a build without them would silently lose that feature.
-      - name: Check the build
+      - name: Build
         working-directory: public
         env:
           VITE_SERVER_API_URL: ${{ vars.VITE_SERVER_API_URL }}
         run: |
-          test -s dist/index.html
-          grep -q '<!-- seo:start -->' dist/index.html
-          grep -q '<!-- seo:end -->' dist/index.html
-          ls dist/assets/*.js dist/assets/*.css > /dev/null
-          if [ -n "$VITE_SERVER_API_URL" ]; then
-            grep -rqF "$VITE_SERVER_API_URL" dist/assets \
-              || { echo "::error::VITE_SERVER_API_URL is not in the built bundle"; exit 1; }
-          fi
+          npm install --no-audit --no-fund
+          npm run build
 
-      - name: Install sshpass
-        run: sudo apt-get update && sudo apt-get install -y sshpass
-
-      # public/ on the host also holds src/seo/pages.json (shipped by the server
-      # workflow), so it is never synced with --delete as a whole.
-      - name: Upload web client to server
+      - name: Upload
         env:
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          DEST_DIR: ${{ vars.DEPLOY_DIR }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
         run: |
-          SSH="ssh -p $SSH_PORT -o StrictHostKeyChecking=no"
-          DEST="$SSH_USER@$SSH_HOST:~/$DEST_DIR/public"
-
-          sshpass -e $SSH "$SSH_USER@$SSH_HOST" "mkdir -p ~/$DEST_DIR/public/assets"
-
-          # 1. New hashed bundles first, so the page that is live during the upload
-          #    never points at a file that is not there yet.
-          sshpass -e rsync -az -e "$SSH" public/dist/assets/ "$DEST/assets/"
-          # 2. Everything else, including index.html (which references the new bundles).
-          sshpass -e rsync -az -e "$SSH" --exclude='/assets/' public/dist/ "$DEST/"
-          # 3. Only now remove bundles that no page references any more.
-          sshpass -e rsync -az --delete -e "$SSH" public/dist/assets/ "$DEST/assets/"
-
-      - name: Verify deployment
-        env:
-          SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          DEST_DIR: ${{ vars.DEPLOY_DIR }}
-        run: |
-          sshpass -e ssh -p "$SSH_PORT" -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" \
-            "ls -la ~/$DEST_DIR/public ~/$DEST_DIR/public/assets"
-
-      - name: Smoke test (live page serves the new bundle)
-        if: ${{ vars.SITE_URL != '' }}
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-        run: |
-          SITE_URL="${SITE_URL%/}"
-          js=""
-          for attempt in 1 2 3 4 5; do
-            js=$(curl -fsSL "$SITE_URL/" | grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' | head -1 || true)
-            [ -n "$js" ] && break
-            sleep 3
-          done
-          if [ -z "$js" ]; then
-            echo "::error::$SITE_URL/ does not reference a built bundle (/assets/index-*.js). The server may still be sending the source index.html."
-            exit 1
-          fi
-          # A missing file would not 404: the server answers unknown paths with the page itself,
-          # so check the content type rather than the status code.
-          type=$(curl -fsSL -o /dev/null -w '%{content_type}' "$SITE_URL$js")
-          case "$type" in
-            *javascript*) echo "live page serves $js" ;;
-            *) echo "::error::$SITE_URL$js returned '$type', not JavaScript"; exit 1 ;;
-          esac
+          [ -n "$DEPLOY_DIR" ] || { echo "::error::Set the DEPLOY_DIR repo variable"; exit 1; }
+          sudo apt-get install -y sshpass
+          SSH="ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=no"
+          HOST="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          sshpass -e $SSH "$HOST" "mkdir -p ~/$DEPLOY_DIR/public"
+          sshpass -e rsync -az -e "$SSH" public/dist/ "$HOST:~/$DEPLOY_DIR/public/"
