@@ -12,7 +12,7 @@
 }
 
 .typewriter p {
-  color: var(--primary-contrast-color);
+  color: var(--color-accent);
   font-size: 5rem;
   /* margin-inline: auto; */
   overflow: hidden;

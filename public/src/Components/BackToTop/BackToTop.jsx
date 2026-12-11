@@ -11,8 +11,8 @@ const BackToTop = () => {
     useEffect(() => {
         const root = document.documentElement;
 
-        const primaryColor = getComputedStyle(root).getPropertyValue("--primary-color").trim();
-        const contrastColor = getComputedStyle(root).getPropertyValue("--primary-contrast-color").trim();
+        const primaryColor = getComputedStyle(root).getPropertyValue("--color-primary-hover").trim();
+        const contrastColor = getComputedStyle(root).getPropertyValue("--color-accent").trim();
 
         const colors = [primaryColor, contrastColor];
         setColorList(colors);

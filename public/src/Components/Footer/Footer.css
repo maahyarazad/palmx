@@ -1,10 +1,10 @@
 /* General Footer Styles */
 .footer {
-  background-color: white;
+  background-color: var(--color-bg);
   
   font-family: Arial, sans-serif;
-  color: #333;
-  border-top: 1px solid #ddd;
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
 }
 
 .footer-container {
@@ -40,7 +40,7 @@
 
 .footer-about {
   font-size: 14px;
-  color: #666;
+  color: var(--color-text);
   margin-top: 10px;
   line-height: 1.6;
 }
@@ -49,7 +49,7 @@
   margin-bottom: 15px;
   font-size: 16px;
   font-weight: bold;
-  color: #111;
+  color: var(--color-secondary);
 }
 
 .footer-links ul,
@@ -68,7 +68,7 @@
 .footer-links a,
 .footer-social a {
   text-decoration: none !important;
-  color: var(--primary-color);
+  color: var(--color-secondary);
   font-size: 14px;
   transition: color 0.2s ease-in-out;
 }
@@ -76,7 +76,7 @@
 .footer-nav a:hover,
 .footer-links a:hover,
 .footer-social a:hover {
-  color: var(--primary-contrast-color);
+  color: var(--color-primary);
 }
 
 .footer-social a i {
@@ -91,19 +91,19 @@
 }
 
 .footer-contact a {
-  color: var(--primary-color);
+  color: var(--color-secondary);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footer-contact a:hover {
-  color: var(--primary-contrast-color) !important;
+  color: var(--color-primary) !important;
 }
 
 /* Footer Bottom */
 .footer-bottom {
-  background-color: #333;
-  color: white;
+  background-color: var(--color-secondary);
+  color: var(--color-on-dark);
   padding: 20px;
   text-align: center;
   font-size: 13px;

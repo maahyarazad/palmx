@@ -5,7 +5,7 @@
     border-right: 0px;
     border-radius: 0px;
     background-color: transparent !important;
-    color: white !important;
+    color: var(--color-on-dark) !important;
 }
 
 .request-form-section .form-control.is-invalid,
@@ -13,25 +13,25 @@
     border-top: 0;
     border-left: 0;
     border-right: 0;
-    border-bottom: 1px solid red;
+    border-bottom: 1px solid #ff8a80;
 
     border-radius: 0;
     box-shadow: none;
     background-color: transparent !important;
-    color: white !important;
+    color: var(--color-on-dark) !important;
 
 }
 
 
 .request-form-section input:not(:placeholder-shown) {
     background-color: transparent !important;
-    color: white !important;
+    color: var(--color-on-dark) !important;
 }
 
 .request-form-section input::placeholder,
 .request-form-section textarea::placeholder {
     background-color: transparent !important;
-    color: gray !important;
+    color: rgba(247, 244, 241, 0.6) !important;
 }
 
 
@@ -44,15 +44,15 @@
     border-top: 0;
     border-left: 0;
     border-right: 0;
-    border-bottom: 1px solid var(--primary-color);
+    border-bottom: 1px solid var(--color-accent);
     background-color: transparent !important;
-    color: white !important;
+    color: var(--color-on-dark) !important;
 }
 
 .request-form-section p,
 .request-form-section ul,
 .request-form-section label {
-    color: rgb(255, 255, 255);
+    color: var(--color-on-dark);
 }
 
 .request-form-section {
@@ -62,18 +62,18 @@
     margin-bottom: 1.5rem;
     border-radius: 5px;
     padding: 2rem;
-    background: rgba(255, 255, 255, 0.2); 
-    backdrop-filter: blur(5px);          
-    -webkit-backdrop-filter: blur(5px); 
+    background: rgba(23, 23, 25, 0.78);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
 }
 
 .lets-start {
     font-size: 3rem;
-    color: var(--primary-contrast-color) !important;
+    color: var(--color-accent) !important;
 }
 
 .request-form-section a {
-    color: var(--primary-contrast-color) !important;
+    color: var(--color-accent) !important;
 }
 
 
@@ -85,7 +85,7 @@
 
 .attachment-button {
     background: transparent !important;
-    color: white;
+    color: var(--color-on-dark);
     cursor: pointer;
     position: relative;
     transition: all 0.1s ease-in;
@@ -103,7 +103,7 @@
 } */
 
 .attachment-button:hover{
-  color: var(--primary-contrast-color) !important;
+  color: var(--color-accent) !important;
   transform: scale(1.1);
   transition: all 0.1s ease-in;
 }
@@ -114,4 +114,11 @@
         font-size: inherit !important;
             line-height: 1.5rem !important
     }
+}
+
+.request-form-section h1,
+.request-form-section h2,
+.request-form-section h3,
+.request-form-section h4 {
+    color: var(--color-on-dark);
 }

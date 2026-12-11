@@ -1,5 +1,5 @@
 .ripple-container svg {
-  color: var(--primary-contrast-color);
+  color: var(--color-accent);
 }
 
 .ripple-container {
@@ -16,8 +16,8 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: rgba(0, 128, 255, 0.3);
-  /* Blue ripple */
+  background: rgba(216, 199, 181, 0.3);
+  /* Sand ripple */
   animation: rippleWave 1.5s infinite ease-out;
   z-index: -1;
 }
@@ -99,7 +99,7 @@
 }
 
 .typewriter-ollama p {
-  color: white;
+  color: var(--color-on-dark);
   font-size: inherit;
   margin: 0;
   max-height: 0;

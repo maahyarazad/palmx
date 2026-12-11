@@ -46,11 +46,11 @@ export const DUNES = Object.freeze({
     }),
     // 0-255 colours
     PALETTE: Object.freeze({
-        dark: [20, 25, 50],
-        lit: [118, 126, 172],
-        sheen: [150, 152, 182],
-        haze: [40, 45, 68],
-        dot: [205, 212, 245],
+        dark: [24, 22, 26],
+        lit: [152, 118, 122],
+        sheen: [190, 170, 158],
+        haze: [46, 34, 40],
+        dot: [236, 224, 212],
     }),
     /** Screen-space horizon values are stored as 16-bit fixed point in this range (CSS px). */
     OCC_MIN: -1024,

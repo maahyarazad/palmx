@@ -1,8 +1,8 @@
 .service-grid-title{
     font-size: 3rem;
-    color: aliceblue;
+    color: var(--color-secondary);
 }
 
 .highlighted-word{
-    color: var(--primary-contrast-color);
+    color: var(--color-primary);
 }

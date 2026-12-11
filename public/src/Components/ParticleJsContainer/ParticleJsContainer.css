@@ -6,8 +6,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(110% 85% at 100% 0%, rgba(150, 152, 176, 0.62) 0%, rgba(112, 116, 142, 0.28) 30%, rgba(0, 0, 0, 0) 60%),
-    linear-gradient(180deg, #171b2c 0%, #1d2134 28%, #252a40 42%, #262b41 100%);
+    radial-gradient(110% 85% at 100% 0%, rgba(176, 146, 142, 0.5) 0%, rgba(110, 80, 86, 0.26) 30%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(180deg, #171719 0%, #1d1a1e 28%, #2a2025 42%, #2c2227 100%);
 }
 
 .dune-scene canvas {
@@ -21,5 +21,5 @@
 .dune-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(6, 8, 18, 0.55) 100%);
+  background: radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(10, 8, 10, 0.55) 100%);
 }

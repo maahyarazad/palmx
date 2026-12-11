@@ -76,7 +76,7 @@ const Footer = ({ footerData }) => {
                                 <span style={{lineHeight: 1, fontWeight: 500}}>Email: </span>
                                 <strong>
 
-                                <a style={{textTransform: 'none', color: 'black'}} href={`mailto:${footerData.contact.email}`}>
+                                <a style={{textTransform: 'none', color: 'var(--color-secondary)'}} href={`mailto:${footerData.contact.email}`}>
                                     {footerData.contact.email}</a>
                                 </strong>
                             </div>

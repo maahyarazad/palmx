@@ -10,7 +10,7 @@
   Customise through these custom properties, set on the element, its inline
   style, or any ancestor (defaults in parentheses):
     --size (40px)  --thickness (4px)  --spinner-color (brand accent)
-    --track-color (#e2e5e7)  --spinner-duration (1.5s)  --spinner-timing (linear)
+    --track-color (--color-border)  --spinner-duration (1.5s)  --spinner-timing (linear)
 */
 
 /* --- Hide the native bar ------------------------------------------------ */
@@ -58,8 +58,8 @@ progress.loading-spinner:indeterminate {
   --_to: calc(90deg + var(--arc-end, 158deg));
   --_size: var(--size, 40px);
   --_thickness: var(--thickness, 4px);
-  --_color: var(--spinner-color, var(--primary-contrast-color, #ffa407));
-  --_track: var(--track-color, #e2e5e7);
+  --_color: var(--spinner-color, var(--color-primary, #5C2330));
+  --_track: var(--track-color, var(--color-border, #E5DED8));
   --_used-spinner-duration: var(--spinner-duration, 1.5s);
 
   position: relative;

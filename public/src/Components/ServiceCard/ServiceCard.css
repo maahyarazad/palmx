@@ -1,8 +1,9 @@
 .iot-card {
     display: block;
-    background-color: rgba(255, 255, 255, 0.8);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: 1rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(23, 23, 25, 0.08);
     padding: 1.5rem;
     text-decoration: none;
     overflow: hidden;
@@ -18,18 +19,23 @@
 .iot-card div,
 .iot-card h4,
 .iot-card p {
-    color: #000000;
+    color: var(--color-text);
+}
+
+.iot-card h4 {
+    color: var(--color-secondary);
 }
 
 .iot-card--hover:hover {
-    background-image: linear-gradient(0deg, var(--primary-color), var(--primary-contrast-color));
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 12px rgba(23, 23, 25, 0.16);
     transform: scale(1.05);
 }
 
 .iot-card--hover:hover a.iot-card__link {
    
-    color: white !important;
+    color: var(--color-on-primary) !important;
   
 }
 
@@ -38,14 +44,14 @@
 .iot-card--hover:hover .iot-card__title,
 .iot-card--hover:hover p,
 .iot-card--hover:hover .iot-card__link {
-    color: white ;
+    color: var(--color-on-primary);
     
 }
 
 /* IMAGE animation */
 .iot-card__image {
     margin-bottom: 1rem;
-    color: var(--primary-color);
+    color: var(--color-primary);
     object-fit: cover;
     opacity: 0;
     transform: translateY(-100%);
@@ -61,7 +67,7 @@ a.iot-card__link {
     display: inline-flex;    /* custom style */
     align-items: center;
     margin-top: 1rem;
-    color: var(--primary-color) !important;
+    color: var(--color-primary) !important;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none !important;

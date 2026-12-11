@@ -1,10 +1,17 @@
 :root {
-  --primary-color: #191919;
-  --primary-contrast-color: #F2C14E;
-  --primary-contrast-color-1: #FFD166;
-  --logo-secondary-collor: #5B2330;
-  --secondary-contracts-color: #06D6A0;
-  --third-contracts-color: #EF476F;
+  /* PalmX palette (see specs/002-palmx-theme-palette/data-model.md) */
+  --color-primary: #5C2330;        /* burgundy: buttons, links on light surfaces */
+  --color-primary-hover: #762F40;
+  --color-secondary: #171719;      /* charcoal: headings, dark surfaces */
+  --color-text: #444444;           /* body text */
+  --color-bg: #FFFFFF;             /* main background */
+  --color-bg-alt: #F7F4F1;         /* warm ivory: alternate sections */
+  --color-border: #E5DED8;         /* borders and dividers */
+  --color-accent: #D8C7B5;         /* sand: accents, links and hover on dark surfaces */
+  --color-decor: #71816D;          /* palm green: decorative only, never text */
+  --color-on-primary: #FFFFFF;
+  --color-on-dark: #F7F4F1;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -16,18 +23,64 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-secondary);
+}
 
-.btn-primary-contrast{
-  background-color: var(--primary-contrast-color) !important;
-  color: rgb(23, 23, 23) !important;
+/* Surfaces: a section picks one, and its text and link colours follow. */
+.surface-light {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.surface-alt {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text);
+}
+
+.surface-dark {
+  background-color: var(--color-secondary);
+  color: var(--color-on-dark);
+}
+
+.surface-dark h1, .surface-dark h2, .surface-dark h3,
+.surface-dark h4, .surface-dark h5, .surface-dark h6 {
+  color: var(--color-on-dark);
+}
+
+.surface-dark a {
+  color: var(--color-accent);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.page-stub {
+  min-height: 60vh;
+}
+
+.btn-primary-contrast {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
   transition: all 100ms ease-in-out;
 }
 
-.btn-primary-contrast:hover{
-  background-color: rgb(23, 23, 23) !important;
-  color: white !important;
-  box-shadow: -2px 3px 8px white;
-    transition: all 100ms ease-in-out;
+.btn-primary-contrast:hover {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+  color: var(--color-on-primary) !important;
+  transition: all 100ms ease-in-out;
+}
+
+/* Burgundy on charcoal is only 1.48:1, so buttons on dark surfaces get a sand outline. */
+.surface-dark .btn-primary-contrast,
+.home-slider .btn-primary-contrast,
+.request-form-section .btn-primary-contrast {
+  border: 1px solid var(--color-accent) !important;
 }

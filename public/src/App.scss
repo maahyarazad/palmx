@@ -1,4 +1,4 @@
-$primary: var(--primary-contrast-color);
+$primary: var(--color-primary);
 
 .Toastify__toast-container {
 
@@ -70,7 +70,7 @@ $primary: var(--primary-contrast-color);
   z-index: 9999;
   width: 100%;
   height: 92dvh;
-  background: white;
+  background: var(--color-bg);
   border: none;
   opacity: 0;
   transform: translateY(100vh);
@@ -89,10 +89,10 @@ $primary: var(--primary-contrast-color);
   top: 12dvh;
   right: 2dvw;
   z-index: 10000;
-  background: var(--primary-contrast-color);
+  background: var(--color-primary);
   border: none;
   cursor: pointer;
-  color: dark;
+  color: var(--color-on-primary);
   font-size: 1.5rem;
   
   max-height: 40px;

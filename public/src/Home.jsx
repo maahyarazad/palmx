@@ -57,28 +57,34 @@ const Home = ({ siteData }) => {
 
             {/* <TypeWriter /> */}
 
-            <div className="container mx-auto px-4 py-4" id="section-1">
-                <ServiceGrid
-                    data={siteData.serviceCards_1}
-                    containerTitle={siteData.serviceCards_1_title}
-                    serviceKeyName={"serviceCards_1"}
-                    gridClass={"col-12 col-sm-6 col-lg-4 mb-4"} />
+            <div className="surface-light">
+                <div className="container mx-auto px-4 py-5" id="section-1">
+                    <ServiceGrid
+                        data={siteData.serviceCards_1}
+                        containerTitle={siteData.serviceCards_1_title}
+                        serviceKeyName={"serviceCards_1"}
+                        gridClass={"col-12 col-sm-6 col-lg-4 mb-4"} />
+                </div>
             </div>
-            
-            <div className="container mx-auto px-4 py-4" id="section-2">
-                <ShowCases />
+
+            <div className="surface-alt">
+                <div className="container mx-auto px-4 py-5" id="section-2">
+                    <ShowCases />
+                </div>
             </div>
 
             {/* <div className="container mx-auto px-4 py-4">
                 <TestimonialCarousel data={siteData.testimonials} />
             </div> */}
 
-            <div className="container mx-auto px-4 py-4">
-                <ServiceGrid
-                    data={siteData.serviceCards_2}
-                    containerTitle={siteData.serviceCards_2_title}
-                    serviceKeyName={"serviceCards_2"}
-                    gridClass={"col-12 col-sm-6 col-lg-6 mb-4"} />
+            <div className="surface-light">
+                <div className="container mx-auto px-4 py-5">
+                    <ServiceGrid
+                        data={siteData.serviceCards_2}
+                        containerTitle={siteData.serviceCards_2_title}
+                        serviceKeyName={"serviceCards_2"}
+                        gridClass={"col-12 col-sm-6 col-lg-6 mb-4"} />
+                </div>
             </div>
 
             <ContactUsForm siteData={siteData.ContactUs}/>
