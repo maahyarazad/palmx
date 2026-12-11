@@ -3,8 +3,8 @@ import { IoMdClose } from "react-icons/io";
 import React, { useState, useRef, useEffect } from "react";
 import Angel from "../../Assets/angel.png";
 import difa from "../../Assets/difa.png";
-import expert from "../../Assets/expert.png";
-import WhiteReward from "../../Assets/whitereward.png";
+import expert from "../../Assets/Screenshot 2026-12-11 at 4.55.34 PM.webp";
+import WhiteReward from "../../Assets/Screenshot 2026-12-11 at 4.54.59 PM.webp";
 import gec_mobile from "../../Assets/gec-mobile.png";
 import ifza from "../../Assets/ifza.png";
 import './ShowCases.css';
@@ -73,10 +73,10 @@ const ShowCases = () => {
                 {[
                     {
                         img: WhiteReward,
-                        alt: "White Reward",
+                        alt: "German Medical Society",
                         title: "Website",
-                        name: "White Reward",
-                        url: "https://www.whitereward.com/",
+                        name: "German Medical Society",
+                        url: "https://german-medical-society.com/",
                         onClick: handleOpen,
                     },
                     {
@@ -97,10 +97,10 @@ const ShowCases = () => {
                     },
                     {
                         img: expert,
-                        alt: "Expert Circle",
+                        alt: "German Industry Club",
                         title: "Website",
-                        name: "Expert Circle",
-                        url: "https://www.german-emirates-club.com/gec-events/expert",
+                        name: "German Industry Club",
+                        url: "https://german-industry-club.com/",
                         onClick: handleOpen,
                     },
                     {
