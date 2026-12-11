@@ -50,8 +50,11 @@
     color: var(--color-accent) !important;
 }
 
-.surface-scene .iot-card__image {
-    color: var(--color-accent);
+/* The icons are black <img> SVGs hosted elsewhere, so they can't be recoloured with `color` or
+   `fill`. brightness(0) flattens every opaque pixel to black and invert(1) flips that to #FFFFFF;
+   transparent pixels stay transparent. */
+.surface-scene .iot-card__image img {
+    filter: brightness(0) invert(1);
 }
 
 .iot-card--hover:hover {
