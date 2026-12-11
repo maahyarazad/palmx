@@ -26,6 +26,10 @@ const App = () => {
         axios.get(`${server_endpoint}/api/site-data?lang=${language}`)
             .then((response) => {
 
+                // A wrong API address can answer with an HTML page (a string), not site data.
+                if (!Array.isArray(response.data?.homeSliders)) {
+                    throw new Error(`Unexpected response from ${server_endpoint}/api/site-data`);
+                }
                 setSiteData(response.data);
 
             })

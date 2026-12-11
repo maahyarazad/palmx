@@ -17,7 +17,9 @@ export default defineConfig(({ mode }) => ({
   },
 
   server: {
-    port: 5605,
+    // The Express API (server.js) listens on 5605, so the dev client must not.
+    port: 5173,
+    strictPort: true,
   },
   base: "/",
 }));

@@ -1,4 +1,5 @@
-/* Fixed scene behind the page: sky gradient + two canvases (see ParticleJsContainer.jsx) */
+/* Fixed scene behind the page: sky gradient + the WebGL canvas (see ParticleJsContainer.jsx).
+   The gradient is also the fallback when WebGL2 is unavailable. */
 .dune-scene {
   position: fixed;
   inset: 0;
@@ -15,11 +16,6 @@
   width: 100%;
   height: 100%;
   display: block;
-}
-
-.dune-surface {
-  filter: blur(1.5px);
-  transform: scale(1.01);
 }
 
 .dune-vignette {
