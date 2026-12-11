@@ -26,6 +26,34 @@
     color: var(--color-secondary);
 }
 
+/* On the particle scene the cards are translucent dark glass (same treatment as the contact
+   panel), so the dunes stay visible between and faintly through them. Kept above the hover
+   rules so the burgundy hover state still wins. */
+.surface-scene .iot-card {
+    background-color: rgba(23, 23, 25, 0.78);
+    border-color: rgba(216, 199, 181, 0.22);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.surface-scene .iot-card div,
+.surface-scene .iot-card p {
+    color: var(--color-on-dark);
+}
+
+.surface-scene .iot-card h4,
+.surface-scene .iot-card .iot-card__title {
+    color: var(--color-on-dark);
+}
+
+/* Burgundy link text is 1.48:1 on charcoal; sand is used on dark surfaces instead. */
+.surface-scene a.iot-card__link {
+    color: var(--color-accent) !important;
+}
+
+.surface-scene .iot-card__image {
+    color: var(--color-accent);
+}
+
 .iot-card--hover:hover {
     background-color: var(--color-primary);
     border-color: var(--color-primary);

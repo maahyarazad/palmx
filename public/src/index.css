@@ -47,12 +47,23 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-on-dark);
 }
 
-.surface-dark h1, .surface-dark h2, .surface-dark h3,
-.surface-dark h4, .surface-dark h5, .surface-dark h6 {
+/* Scene: no background of its own, so the fixed particle dunes (ParticleJsContainer, z-index -1)
+   show through. Text follows the dark-surface rules because the scene is dark. */
+.surface-scene {
+  background-color: transparent;
   color: var(--color-on-dark);
 }
 
-.surface-dark a {
+.surface-dark h1, .surface-dark h2, .surface-dark h3,
+.surface-dark h4, .surface-dark h5, .surface-dark h6,
+.surface-scene h1, .surface-scene h2, .surface-scene h3,
+.surface-scene h4, .surface-scene h5, .surface-scene h6 {
+  color: var(--color-on-dark);
+}
+
+.surface-dark a,
+.surface-scene a,
+.surface-scene .highlighted-word {
   color: var(--color-accent);
 }
 
@@ -80,6 +91,7 @@ a {
 
 /* Burgundy on charcoal is only 1.48:1, so buttons on dark surfaces get a sand outline. */
 .surface-dark .btn-primary-contrast,
+.surface-scene .btn-primary-contrast,
 .home-slider .btn-primary-contrast,
 .request-form-section .btn-primary-contrast {
   border: 1px solid var(--color-accent) !important;

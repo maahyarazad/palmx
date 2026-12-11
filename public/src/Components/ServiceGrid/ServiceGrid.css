@@ -6,3 +6,12 @@
 .highlighted-word{
     color: var(--color-primary);
 }
+
+/* On the particle scene the title sits on dark, so it uses the dark-surface colours. */
+.surface-scene .service-grid-title {
+    color: var(--color-on-dark);
+}
+
+.surface-scene .highlighted-word {
+    color: var(--color-accent);
+}

@@ -57,7 +57,7 @@ const Home = ({ siteData }) => {
 
             {/* <TypeWriter /> */}
 
-            <div className="surface-light">
+            <div className="surface-scene">
                 <div className="container mx-auto px-4 py-5" id="section-1">
                     <ServiceGrid
                         data={siteData.serviceCards_1}
@@ -67,7 +67,7 @@ const Home = ({ siteData }) => {
                 </div>
             </div>
 
-            <div className="surface-alt">
+            <div className="surface-scene">
                 <div className="container mx-auto px-4 py-5" id="section-2">
                     <ShowCases />
                 </div>
@@ -77,7 +77,7 @@ const Home = ({ siteData }) => {
                 <TestimonialCarousel data={siteData.testimonials} />
             </div> */}
 
-            <div className="surface-light">
+            <div className="surface-scene">
                 <div className="container mx-auto px-4 py-5">
                     <ServiceGrid
                         data={siteData.serviceCards_2}
