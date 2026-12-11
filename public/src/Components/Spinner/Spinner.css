@@ -1,0 +1,167 @@
+/*
+  Loading spinner.
+  Pattern: Chrome modern web guidance, "Spinner"
+  https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/spinner
+
+  A native <progress> with no value (indeterminate) is the semantic base; the
+  ring is a conic-gradient hollowed out with `background-clip: border-area`
+  (mask fallback below) and rotated with the `rotate` property.
+
+  Customise through these custom properties, set on the element, its inline
+  style, or any ancestor (defaults in parentheses):
+    --size (40px)  --thickness (4px)  --spinner-color (brand accent)
+    --track-color (#e2e5e7)  --spinner-duration (1.5s)  --spinner-timing (linear)
+*/
+
+/* --- Hide the native bar ------------------------------------------------ */
+/* Kept as separate rules on purpose: a selector list containing a pseudo-element
+   the browser does not know (e.g. ::slider-fill in Chrome) is dropped whole. */
+progress.loading-spinner:indeterminate::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+progress.loading-spinner:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+progress.loading-spinner:indeterminate::slider-fill {
+  display: none;
+  background: none;
+}
+
+/* --- Animated angles ---------------------------------------------------- */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+/* Holds the dash animation so it is only applied where @property is supported
+   (where the registration is ignored, the spinner simply rotates). */
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , progress-dash 3s ease-in-out infinite;
+}
+
+/* --- Ring and trail ----------------------------------------------------- */
+progress.loading-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 158deg));
+  --_size: var(--size, 40px);
+  --_thickness: var(--thickness, 4px);
+  --_color: var(--spinner-color, var(--primary-contrast-color, #fb6162));
+  --_track: var(--track-color, #e2e5e7);
+  --_used-spinner-duration: var(--spinner-duration, 1.5s);
+
+  position: relative;
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: 50%;
+  appearance: none;
+
+  /* The fading trail, with dynamic angles */
+  background: conic-gradient(
+      from var(--_from),
+      var(--_color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--_track);
+
+  /* Rotation always runs; the dash animation is appended only if supported. */
+  animation:
+    progress-spin var(--_used-spinner-duration) var(--spinner-timing, linear) infinite
+    var(--progress-dash-animation, );
+}
+
+/* Hollow out the centre: preferred technique */
+@supports (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    background-clip: border-area;
+    border: var(--_thickness) solid transparent;
+    background-origin: border-box;
+  }
+}
+
+/* Hollow out the centre: fallback for browsers without border-area */
+@supports not (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    --clip-boundary: calc(100% - var(--_thickness));
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+    border: 0;
+  }
+}
+
+/* Forced colours mode removes background gradients, so opt out and draw the
+   gradient in system colours; otherwise the spinner would disappear. */
+@media (forced-colors: active) {
+  progress.loading-spinner:indeterminate {
+    forced-color-adjust: none;
+    --_color: CanvasText;
+    --_track: Canvas;
+  }
+}
+
+/* Reduced motion: slow the rotation down instead of stopping it, so people
+   still see that work is in progress, and keep the arc at a fixed length. */
+@media (prefers-reduced-motion: reduce) {
+  progress.loading-spinner:indeterminate {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 158deg;
+  }
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 3deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 358deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 363deg;
+  }
+}
+
+/* --- Full-page wrapper -------------------------------------------------- */
+/* Fixed and centred, so swapping it for the page causes no layout shift and it
+   cannot be clipped on narrow screens. For the first 200 ms the wrapper is
+   transparent (animation-fill-mode: backwards), so fast loads never flash a
+   spinner. The resting state is fully visible: if animations are disabled the
+   spinner simply shows immediately. */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: loading-screen-reveal 0s linear 200ms backwards;
+}
+
+@keyframes loading-screen-reveal {
+  from {
+    opacity: 0;
+  }
+}

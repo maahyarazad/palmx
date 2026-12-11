@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pages.schema.json",
+  "title": "PalmX page preview data (public/src/seo/pages.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["site", "default", "routes"],
+  "properties": {
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "locale", "type", "twitterCard"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "locale": { "type": "string", "pattern": "^[a-z]{2}_[A-Z]{2}$" },
+        "type": { "type": "string", "minLength": 1 },
+        "twitterCard": { "enum": ["summary", "summary_large_image"] }
+      }
+    },
+    "default": {
+      "description": "Complete profile: used for '/' and for any unrecognised path.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "description", "image"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 50, "maxLength": 160 },
+        "image": { "$ref": "#/$defs/image" }
+      }
+    },
+    "routes": {
+      "description": "Partial overrides keyed by canonical path (lowercase, leading slash, no trailing slash). '/' is intentionally absent: the home page uses 'default'.",
+      "type": "object",
+      "propertyNames": { "pattern": "^/[a-z0-9][a-z0-9/_-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "description"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "description": { "type": "string", "minLength": 50, "maxLength": 160 },
+          "image": { "$ref": "#/$defs/image" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "width", "height", "type", "alt"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^/[^\\s]+$" },
+        "width": { "type": "integer", "minimum": 600 },
+        "height": { "type": "integer", "minimum": 315 },
+        "type": { "type": "string", "pattern": "^image/(png|jpeg|webp)$" },
+        "alt": { "type": "string", "minLength": 1, "maxLength": 420 }
+      }
+    }
+  }
+}

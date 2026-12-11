@@ -1,0 +1,29 @@
+{
+  "site": {
+    "name": "PalmX",
+    "locale": "en_US",
+    "type": "website",
+    "twitterCard": "summary_large_image"
+  },
+  "default": {
+    "title": "PalmX Software",
+    "description": "We develop services, tools, and systems to provide patients and staff with up-to-date software.",
+    "image": {
+      "path": "/og-share.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "alt": "PalmX logo with the tagline Empowering Innovation on a white background"
+    }
+  },
+  "routes": {
+    "/about": {
+      "title": "About Us – PalmX",
+      "description": "Learn who PalmX is and how our team builds up-to-date software for patients and staff."
+    },
+    "/services": {
+      "title": "Services – PalmX",
+      "description": "Explore PalmX services: websites, Android and iOS applications, and custom systems for patients and staff."
+    }
+  }
+}
