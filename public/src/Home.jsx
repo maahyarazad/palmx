@@ -7,6 +7,7 @@ import TypeWriter from './Components/TypeWriter/TypeWriter';
 import ShowCases from './Components/ShowCases/ShowCases';
 
 
+
 const Home = ({ siteData }) => {
 
     useEffect(() => { }, [siteData]);
@@ -20,7 +21,7 @@ const Home = ({ siteData }) => {
                 if (entry.isIntersecting) {
                     const index = silderRefs.current.indexOf(entry.target);
                     if (index !== -1 && !visibleSliders.includes(index)) {
-                        // console.log(`Card ${index} is visible`);
+                        
                         setVisibleSliders((prev) => [...prev, index]);
                         observer.unobserve(entry.target);
                     }
@@ -55,6 +56,8 @@ const Home = ({ siteData }) => {
                 />
             ))}
 
+
+           
             {/* <TypeWriter /> */}
 
             <div className="surface-scene">
@@ -79,7 +82,8 @@ const Home = ({ siteData }) => {
 
             <div className="surface-scene">
                 <div className="container mx-auto px-4 py-5">
-                    <ServiceGrid
+                    <ServiceGrid 
+
                         data={siteData.serviceCards_2}
                         containerTitle={siteData.serviceCards_2_title}
                         serviceKeyName={"serviceCards_2"}

@@ -19,6 +19,7 @@ const HomeSlider = forwardRef(({ id, title, text, siteData ,image, className }, 
 
 
     return (
+        <>
         <div ref={ref} id={id} className={`home-slider ${className}`}>
             {/* <LazyLoadImage
                 src={image}
@@ -30,13 +31,15 @@ const HomeSlider = forwardRef(({ id, title, text, siteData ,image, className }, 
                 <h1 className="slider-title">{title}</h1>
                 <h2 className="slider-text highlighted-word">{text}</h2>
                 <div className="d-flex justify-content-end button-wrapper">
-                    <button className="btn btn-lg btn-primary-contrast"
-                        onClick={GetStarted}
-                    >
-                        {siteData.getStarted}</button>
+                    <button className="get-started-button" onClick={GetStarted}>{siteData.getStarted}</button>
+                </div>
+                <div className='cue-container'>
+                    <span className="cue">Scroll</span>  
                 </div>
             </div>
         </div>
+
+        </>
     );
 });
 

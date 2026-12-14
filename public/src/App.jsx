@@ -94,7 +94,7 @@ const App = () => {
                 <Route path="/services" element={<Services />} />
             </Routes>
             <Footer footerData={siteData.footer} />
-            <BackToTop />
+            {/* <BackToTop /> */}
         </BrowserRouter>
     );
 

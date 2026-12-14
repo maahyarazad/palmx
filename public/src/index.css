@@ -29,6 +29,11 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   color: var(--color-secondary);
+  font-weight: 300;
+}
+
+p, div,span{
+    font-weight: 300;
 }
 
 /* Surfaces: a section picks one, and its text and link colours follow. */
@@ -75,24 +80,80 @@ a {
   min-height: 60vh;
 }
 
+
+/* Default */
 .btn-primary-contrast {
   background-color: var(--color-primary) !important;
-  border-color: var(--color-primary) !important;
   color: var(--color-on-primary) !important;
-  transition: all 100ms ease-in-out;
+  border: none !important;
+  border-color: transparent !important;
+  transition: all 200ms ease-in-out;
+
+  /* Embossed effect */
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.25),
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
+/* Mouse hover */
 .btn-primary-contrast:hover {
   background-color: var(--color-primary-hover) !important;
-  border-color: var(--color-primary-hover) !important;
   color: var(--color-on-primary) !important;
-  transition: all 100ms ease-in-out;
+  border-color: transparent !important;
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.25),
+    0 7px 12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-/* Burgundy on charcoal is only 1.48:1, so buttons on dark surfaces get a sand outline. */
-.surface-dark .btn-primary-contrast,
-.surface-scene .btn-primary-contrast,
-.home-slider .btn-primary-contrast,
-.request-form-section .btn-primary-contrast {
-  border: 1px solid var(--color-accent) !important;
+/* Button being clicked */
+.btn-primary-contrast:active {
+  background-color: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  border-color: transparent !important;
+  transform: translateY(2px);
+
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.25),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Keyboard or mouse focus */
+.btn-primary-contrast:focus {
+  border-color: transparent !important;
+  outline: none !important;
+}
+
+/* Visible keyboard focus */
+.btn-primary-contrast:focus-visible {
+  border-color: transparent !important;
+  outline: 2px solid var(--color-primary) !important;
+  outline-offset: 3px;
+}
+
+/* Disabled button */
+.btn-primary-contrast:disabled,
+.btn-primary-contrast.disabled {
+  background-color: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  border-color: transparent !important;
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Persistent active state */
+.btn-primary-contrast.active {
+  background-color: var(--color-primary-hover) !important;
+  color: var(--color-on-primary) !important;
+  border-color: transparent !important;
+  transform: translateY(2px);
+
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.25),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
