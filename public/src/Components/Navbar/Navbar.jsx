@@ -33,17 +33,17 @@ const Navbar = ({ companyName, navbarLinks, siteData , onLanguageChange, current
         }
     };
 
-    // Trigger scroll after route change
-    useEffect(() => {
-        if (shouldScroll && location.pathname === '/') {
-            const timeout = setTimeout(() => {
-                scrollToForm();
-                setShouldScroll(false); // reset
-            }, 300); // delay (adjust if needed)
+    // // Trigger scroll after route change
+    // useEffect(() => {
+    //     if (shouldScroll && location.pathname === '/') {
+    //         const timeout = setTimeout(() => {
+    //             scrollToForm();
+    //             setShouldScroll(false); // reset
+    //         }, 300); // delay (adjust if needed)
 
-            return () => clearTimeout(timeout);
-        }
-    }, [location.pathname, shouldScroll]);
+    //         return () => clearTimeout(timeout);
+    //     }
+    // }, [location.pathname, shouldScroll]);
 
     const scrollToForm = () => {
         const element = document.querySelector("section.request-form-section");
@@ -109,16 +109,16 @@ const Navbar = ({ companyName, navbarLinks, siteData , onLanguageChange, current
 
 
 
-    useEffect(() => {
-        const onScroll = () => {
-            setScrolled(window.scrollY > 0);
-        };
+    // useEffect(() => {
+    //     const onScroll = () => {
+    //         setScrolled(window.scrollY > 0);
+    //     };
 
-        window.addEventListener('scroll', onScroll);
-        return () => window.removeEventListener('scroll', onScroll);
-    }, [])
+    //     window.addEventListener('scroll', onScroll);
+    //     return () => window.removeEventListener('scroll', onScroll);
+    // }, [])
 
-    if (!navbarLinks || !companyName) return null
+    if (!navbarLinks || !companyName) return null;
 
     return (
         <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>

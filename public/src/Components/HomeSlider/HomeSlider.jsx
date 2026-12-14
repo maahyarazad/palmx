@@ -13,7 +13,6 @@ const HomeSlider = forwardRef(({ id, title, text, siteData ,image, className }, 
             const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
 
             window.scrollTo({ top: y, behavior: "smooth" });
-
         }
     }
 
